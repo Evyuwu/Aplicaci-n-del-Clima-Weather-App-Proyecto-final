@@ -1,0 +1,268 @@
+
+/*Fondo y contenedor Principal */
+html, body {
+    margin: 0; 
+    padding: 0;
+}
+
+body {
+    background-image: url('images/clima_fondito.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+
+    font-family: 'Cambria', serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+/*Alineación */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: flex-start; 
+    text-align: center;
+}
+
+/*Título y estilos */
+header {
+    margin-bottom: 30px;
+    padding-top: 20px;
+    width: 100%; /* Asegura que la cabecera pueda centrar su contenido */
+}
+
+.title {
+    color: white;
+    font-size: 2.5em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); 
+}
+
+/*Formulario de Búsqueda */
+#weather-form {
+    display:flex;
+    justify-content: center;
+    width:90%;
+    max-width: 550px; 
+
+    margin: 0 auto 20px auto; 
+    gap: 15px; 
+}
+/*Búsqueda de la ciudad (input) */
+#city-input {
+    padding: 12px 25px; 
+    width:70%;
+    flex-grow: 1; 
+    border: none;
+    border-radius: 30px; 
+    background: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(5px);
+    font-size: 1.1em;
+    color: #333;
+    outline: none;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.2s;
+}
+
+/*Botón y su estilo */
+#weather-form button {
+    display: block; 
+    padding: 12px 20px;
+    border: 2px solid rgba(194, 120, 2, 0.88); 
+    border-radius: 30px;
+
+    background-color: rgba(255, 115, 0, 0.791); 
+    backdrop-filter: blur(8px);
+    color: white; 
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+}
+
+#weather-form button:hover {
+    background-color: rgb(52, 27, 2);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/*Contenedor principal */
+#weather-data-container {
+    width: 90%;
+    max-width: 550px; 
+    margin-top: 0; 
+    padding: 0;
+    
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 30px; 
+}
+
+/* Tarjeta principal del clima actual e información (como su transparencia y aseguración*/
+#current-weather-card {
+    width: 100%; 
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    border-radius: 40px; 
+    border: 2px solid rgba(255, 255, 255, 0.5); 
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4); 
+
+    padding: 50px 30px; 
+    color: white; 
+    text-align: center;
+    margin-bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.1em; 
+}
+/*Estilos de fuentes de la tarjeta -para darle mejor estilo y personalización- */
+
+#current-weather-card h2 {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+#current-weather-card .date {
+    font-size: 1.2em; 
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+#current-weather-card .weather-deg {
+    font-size: 5em !important; 
+    font-weight: 300; 
+    margin: 10px 0;
+}
+
+#current-weather-card .weather-condition {
+    font-size: 1.4em; 
+    margin-top: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#current-weather-card .humidity,
+#current-weather-card .pressure {
+    font-size: 1.1em;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+
+/*Contenedor del pronóstico */
+#forecast-container {
+    display: flex; 
+    flex-direction: row; 
+    justify-content: center; 
+    gap: 15px; 
+    width: auto; 
+    max-width: 100%;
+
+    padding: 0 15px; 
+    box-sizing: border-box; 
+}
+
+/*Pronóstico de los días siguientes (tarjetitas pequeñas) */
+.forecast-day-card {
+    width: 100px; 
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(8px);
+    border-radius: 30px; 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 20px 10px; 
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); 
+    font-weight: 600;
+}
+
+.forecast-day-card h3 {
+    font-size: 1.5em; 
+    margin-bottom: 10px;
+}
+.forecast-day-card p {
+    font-size: 1.6em !important;
+    font-weight: 700;
+}
+
+
+/*Personalización para los errores o ventanas emerjentes */
+#error-message {
+    color: white; 
+    background: rgba(158, 112, 5, 0.894); 
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-shadow: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 550px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/*Ajustes para que el diseño de celular sea igual y responsivo */
+@media (max-width: 600px) {
+    body {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100%;
+    }
+    
+    #weather-form {
+        flex-direction: column; 
+        align-items: center; 
+        width: 90%; 
+        max-width: 350px; 
+        padding: 0;
+
+        margin: 0 auto 20px auto; 
+    }
+ 
+    #city-input {
+        width: 100%; 
+        text-align: center; 
+        padding-left: 15px;
+    }
+
+    #weather-form button {
+        width: 100%;
+        max-width: 200px; 
+    }
+
+    #weather-data-container {
+        width: 90%; 
+        max-width: 350px; 
+        margin: 0 auto; 
+    }
+
+    #current-weather-card {
+        width: 100%; 
+        padding: 30px 15px;
+    }
+
+    #current-weather-card .weather-deg {
+        font-size: 4em !important;
+    }  
+
+    #forecast-container {
+        justify-content: center; 
+        gap: 8px;
+        padding: 0;
+        width: 100%;
+    }
+    .forecast-day-card {
+        width: 80px; 
+        padding: 15px 5px;
+    }
+}

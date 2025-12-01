@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clima en el mundo</title>
+    <link rel="stylesheet" href="style.css" /> 
+</head>
+<body>
+    <header>
+        <h1 class="title">Clima en el mundo</h1>
+        <!-- Primer requisito funcional (input y button para las búsquedas) -->
+        <form id="weather-form">
+            <input type="text" id="city-input" placeholder="Ingresa la ciudad-país..." required>
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <main id="app-container">
+        
+        <div id="error-message" class="hidden"></div>
+        
+        <section id="weather-data-container" class="hidden">
+            
+            <article id="current-weather-card">
+                </article>
+
+            <section id="forecast-container">
+                </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
